@@ -1,7 +1,16 @@
--- Задание 1. Аналитический отчёт по странам
--- Период: [2026-10-20 00:00:00, 2026-10-27 00:00:00) UTC, порог played_seconds < 20
+-- Задание 1. Отчёт по странам
+-- Период [2026-10-20 00:00:00, 2026-10-27 00:00:00) UTC, короткое прослушивание: played_seconds < 20
 
--- 1.1 Отчёт по основному набору (10 млн событий)
+-- @ 0 Проверка стенда: версия
+SELECT version();
+
+-- @ 0 Проверка стенда: история 13-26 октября
+SELECT count() AS history_events
+FROM takt.listening_events
+WHERE ended_at >= toDateTime('2026-10-13 00:00:00', 'UTC')
+  AND ended_at <  toDateTime('2026-10-27 00:00:00', 'UTC');
+
+-- @ 1.1 Отчёт по 10 млн событий
 SELECT
     country,
     count() AS events_total,
@@ -13,7 +22,7 @@ WHERE ended_at >= toDateTime('2026-10-20 00:00:00', 'UTC')
 GROUP BY country
 ORDER BY country;
 
--- 1.2 Контроль на VALUES (тот же SELECT, другой источник после FROM)
+-- @ 1.2 Контроль на values
 SELECT
     country,
     count() AS events_total,
