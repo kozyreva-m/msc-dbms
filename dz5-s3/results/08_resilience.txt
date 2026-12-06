@@ -1,0 +1,63 @@
+$ helper erasure
+=== EC test ===
+md5 до: 15d72613d5bdffa3a26cdbd6d871cb15  -
+Остановка MinIO, удаление drive3...
+s3-minio
+s3-minio
+md5 после : 15d72613d5bdffa3a26cdbd6d871cb15  -
+MATCH
+[Green  ->  Green] docvault/
+[Yellow -> Yellow] docvault/analytics/2026-12-06/audit_report.csv
+[Yellow -> Yellow] docvault/docs/check-04656c8a/converted/text/test.txt
+[Yellow -> Yellow] docvault/docs/check-04656c8a/converted/text/test.txt
+[Yellow -> Yellow] docvault/docs/check-04656c8a/originals/test.pdf
+[Yellow -> Yellow] docvault/docs/check-04656c8a/originals/test.pdf
+[Yellow -> Yellow] docvault/docs/erasure-test/originals/test.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/converted/text/aab76250-4f4a-4f89-82bd-7c00b07f50a5.txt
+[Yellow -> Yellow] docvault/docs/user-12345/converted/text/big.txt
+[Yellow -> Yellow] docvault/docs/user-12345/converted/text/contract.txt
+[Yellow -> Yellow] docvault/docs/user-12345/originals/aab76250-4f4a-4f89-82bd-7c00b07f50a5.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/big.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/public/example.txt
+Healed:	0/16 objects; 50 MiB in 1s
+
+
+$ mc stat local/docvault/docs/erasure-test/originals/test.pdf
+Name      : test.pdf
+Date      : 2026-12-06 12:17:54 UTC 
+Size      : 286 B  
+ETag      : 15d72613d5bdffa3a26cdbd6d871cb15 
+VersionID : e3a2dcc7-58fc-4cf4-8b4a-d94641e57b53 
+Type      : file 
+Metadata  :
+  Content-Type: application/pdf 
+
+
+$ mc admin info local
+●  minio:9000
+   Uptime: 12 seconds 
+   Version: 2025-04-22T22:12:26Z
+   Network: 1/1 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+┌──────┬────────────────────────┬─────────────────────┬──────────────┐
+│ Pool │ Drives Usage           │ Erasure stripe size │ Erasure sets │
+│ 1st  │ 60.7% (total: 921 GiB) │ 4                   │ 1            │
+└──────┴────────────────────────┴─────────────────────┴──────────────┘
+
+4 drives online, 0 drives offline, EC:2
+
+$ helper check resilience
+=== Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
+[OK]   MinIO доступен
+
+=== 8. Erasure Coding ===
+[OK]   EC-файл доступен после потери диска
+
+=== PASS=2 FAIL=0 SKIP=0 ===
+

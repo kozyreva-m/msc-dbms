@@ -1,0 +1,52 @@
+$ helper reset
+Остановка minio...
+s3-minio
+Очистка дисков...
+Запуск minio...
+s3-minio
+Настройка вебхуков и событий...
+Готово. Настройте S3 и выполните `helper check <сценарий>`.
+События настроены: загрузите PDF в docs/{api_key}/originals/ и дождитесь конвертации.
+
+$ mc alias set cold http://minio-cold:9000 minioadmin minioadmin
+Added `cold` successfully.
+
+$ mc mb --ignore-existing cold/docvault-cold
+Bucket created successfully `cold/docvault-cold`.
+
+$ mc ilm tier add minio local COLD --endpoint http://minio-cold:9000 --access-key minioadmin --secret-key minioadmin --bucket docvault-cold
+Added remote tier COLD of type minio
+
+$ mc ilm tier ls local
+┌────┬─────┬──────────────────────┬─────────────┬──────┬──────┬─────────────┐
+│Name│Type │       Endpoint       │   Bucket    │Prefix│Region│Storage-Class│
+├────┼─────┼──────────────────────┼─────────────┼──────┼──────┼─────────────┤
+│COLD│minio│http://minio-cold:9000│docvault-cold│  -   │  -   │      -      │
+└────┴─────┴──────────────────────┴─────────────┴──────┴──────┴─────────────┘
+
+$ mc admin info local
+●  minio:9000
+   Uptime: 3 seconds 
+   Version: 2025-04-22T22:12:26Z
+   Network: 1/1 OK 
+   Drives: 4/4 OK 
+   Pool: 1
+
+┌──────┬────────────────────────┬─────────────────────┬──────────────┐
+│ Pool │ Drives Usage           │ Erasure stripe size │ Erasure sets │
+│ 1st  │ 60.7% (total: 921 GiB) │ 4                   │ 1            │
+└──────┴────────────────────────┴─────────────────────┴──────────────┘
+
+4 drives online, 0 drives offline, EC:2
+
+$ helper check infrastructure
+=== Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
+[OK]   MinIO доступен
+
+=== 1. Инфраструктура ===
+[OK]   бакет docvault доступен
+[OK]   4 диска примонтированы (drive1..drive4)
+[OK]   mc admin info: диски online
+
+=== PASS=4 FAIL=0 SKIP=0 ===
+

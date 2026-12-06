@@ -1,0 +1,9 @@
+drive1/
+drive2/
+drive3/
+drive4/
+drive-cold/
+.helper-mc/
+samples/
+api/.venv/
+__pycache__/

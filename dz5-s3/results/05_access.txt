@@ -1,0 +1,30 @@
+$ mc anonymous set-json /tmp/policy.json local/docvault
+Access permission for `local/docvault` is set from `/tmp/policy.json`
+
+$ mc anonymous get-json local/docvault
+{"Statement":[{"Action":["s3:GetObject"],"Effect":"Allow","Principal":{"AWS":["*"]},"Resource":["arn:aws:s3:::docvault/public/*"],"Sid":"PublicReadOnlyPublicPrefix"}],"Version":"2012-10-17"}
+
+$ curl -s -o /dev/null -w 'public/example.txt %{http_code}\n' http://localhost:9000/docvault/public/example.txt
+public/example.txt 200
+
+$ curl -s -o /dev/null -w 'docs/user-12345/originals/contract.pdf %{http_code}\n' http://localhost:9000/docvault/docs/user-12345/originals/contract.pdf
+docs/user-12345/originals/contract.pdf 403
+
+$ mc share download --expire 1h local/docvault/docs/user-12345/originals/contract.pdf
+URL: http://minio:9000/docvault/docs/user-12345/originals/contract.pdf
+Expire: 1 hours 0 minutes 0 seconds
+Share: http://minio:9000/docvault/docs/user-12345/originals/contract.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=minioadmin%2F20261206%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261206T121749Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&versionId=328b760c-ad47-4a6b-8e78-b2c9a7f45856&X-Amz-Signature=2413345751799aa8ebdedeb53db359100ac0ed3112f87fb1a76a21a7e0803863
+
+$ curl -s -H 'X-API-Key: user-12345' http://localhost:8000/api/v1/documents
+{"documents":[{"doc_id":"big","filename":"","size":52429431,"uploaded_at":"2026-12-06T12:17:48.307000+00:00"},{"doc_id":"contract","filename":"contract.pdf","size":632,"uploaded_at":"2026-12-06T12:17:46.254000+00:00"}]}
+$ helper check access
+=== Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
+[OK]   MinIO доступен
+
+=== 5. Presigned + policy ===
+[OK]   presigned TTL=3600
+[OK]   public/example.txt анонимно → 200
+[OK]   originals закрыт (403)
+
+=== PASS=4 FAIL=0 SKIP=0 ===
+

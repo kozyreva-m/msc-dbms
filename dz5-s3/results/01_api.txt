@@ -1,0 +1,21 @@
+$ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8000/api/v1/documents
+401
+
+$ curl -s -w '\n' -H 'X-API-Key: bad/key' http://localhost:8000/api/v1/documents
+{"error":"UNAUTHORIZED"}
+
+$ helper check api
+=== Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
+[OK]   MinIO доступен
+
+=== 10. REST API ===
+[OK]   GET /documents → 200
+[OK]   POST /documents → 200, doc_id=ea0fcbe7-3eb2-49f5-8194-089999f6d347
+[OK]   файл появился в S3 (1 шт.)
+[OK]   POST не-PDF → 415 + UNSUPPORTED_FORMAT
+[OK]   GET /url owner → 200, TTL=3600
+[OK]   GET /url attacker → 404 (доступа нет)
+[OK]   POST /analytics/rebuild → 200
+
+=== PASS=8 FAIL=0 SKIP=0 ===
+

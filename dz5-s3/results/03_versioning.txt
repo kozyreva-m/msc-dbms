@@ -1,0 +1,64 @@
+$ mc version enable local/docvault
+local/docvault versioning is enabled
+
+$ mc version info local/docvault
+local/docvault versioning is enabled
+
+$ mc cp --attr 'Content-Type=application/pdf;X-Amz-Meta-Owner=user-12345;X-Amz-Meta-Filename=contract.pdf' --tags 'type=original&visibility=private' /tmp/contract_v2.pdf local/docvault/docs/user-12345/originals/contract.pdf
+`/tmp/contract_v2.pdf` -> `local/docvault/docs/user-12345/originals/contract.pdf`
+┌───────┬─────────────┬──────────┬─────────────┐
+│ Total │ Transferred │ Duration │ Speed       │
+│ 632 B │ 632 B       │ 00m00s   │ 49.37 KiB/s │
+└───────┴─────────────┴──────────┴─────────────┘
+
+$ mc cp --attr 'Content-Type=application/pdf;X-Amz-Meta-Owner=user-12345;X-Amz-Meta-Filename=contract.pdf' --tags 'type=original&visibility=private' /tmp/contract_v3.pdf local/docvault/docs/user-12345/originals/contract.pdf
+`/tmp/contract_v3.pdf` -> `local/docvault/docs/user-12345/originals/contract.pdf`
+┌───────┬─────────────┬──────────┬─────────────┐
+│ Total │ Transferred │ Duration │ Speed       │
+│ 632 B │ 632 B       │ 00m00s   │ 30.73 KiB/s │
+└───────┴─────────────┴──────────┴─────────────┘
+
+$ mc cp --attr 'Content-Type=application/pdf;X-Amz-Meta-Owner=user-12345;X-Amz-Meta-Filename=contract.pdf' --tags 'type=original&visibility=private' /tmp/contract_v4.pdf local/docvault/docs/user-12345/originals/contract.pdf
+`/tmp/contract_v4.pdf` -> `local/docvault/docs/user-12345/originals/contract.pdf`
+┌───────┬─────────────┬──────────┬─────────────┐
+│ Total │ Transferred │ Duration │ Speed       │
+│ 632 B │ 632 B       │ 00m00s   │ 46.73 KiB/s │
+└───────┴─────────────┴──────────┴─────────────┘
+
+$ mc ls --versions local/docvault/docs/user-12345/originals/contract.pdf
+[2026-12-06 12:17:46 UTC]   632B STANDARD 328b760c-ad47-4a6b-8e78-b2c9a7f45856 v4 PUT contract.pdf
+[2026-12-06 12:17:45 UTC]   632B STANDARD 210bb405-b4a8-44dd-b669-7f9025da7f1d v3 PUT contract.pdf
+[2026-12-06 12:17:45 UTC]   632B STANDARD 35ded9e9-adf0-41d0-a3ff-5ef6da2fd01c v2 PUT contract.pdf
+[2026-12-06 12:17:44 UTC]   632B STANDARD null v1 PUT contract.pdf
+
+$ mc rm local/docvault/docs/user-12345/originals/contract.pdf
+Created delete marker `local/docvault/docs/user-12345/originals/contract.pdf` (versionId=0eafd930-1498-4f82-a063-d1d847196b6f).
+
+$ mc ls --versions local/docvault/docs/user-12345/originals/contract.pdf
+[2026-12-06 12:17:46 UTC]     0B STANDARD 0eafd930-1498-4f82-a063-d1d847196b6f v5 DEL contract.pdf
+[2026-12-06 12:17:46 UTC]   632B STANDARD 328b760c-ad47-4a6b-8e78-b2c9a7f45856 v4 PUT contract.pdf
+[2026-12-06 12:17:45 UTC]   632B STANDARD 210bb405-b4a8-44dd-b669-7f9025da7f1d v3 PUT contract.pdf
+[2026-12-06 12:17:45 UTC]   632B STANDARD 35ded9e9-adf0-41d0-a3ff-5ef6da2fd01c v2 PUT contract.pdf
+[2026-12-06 12:17:44 UTC]   632B STANDARD null v1 PUT contract.pdf
+
+$ mc stat local/docvault/docs/user-12345/originals/contract.pdf
+mc: <ERROR> Unable to stat `local/docvault/docs/user-12345/originals/contract.pdf`. Object does not exist.
+
+$ helper check versioning
+=== Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
+[OK]   MinIO доступен
+
+=== 3. Версионирование ===
+[OK]   версионирование включено
+[OK]   4 версий (≥3)
+[OK]   delete marker есть
+[OK]   restore by versionId: объект снова доступен
+
+=== PASS=5 FAIL=0 SKIP=0 ===
+
+$ mc ls --versions local/docvault/docs/user-12345/originals/contract.pdf
+[2026-12-06 12:17:46 UTC]   632B STANDARD 328b760c-ad47-4a6b-8e78-b2c9a7f45856 v4 PUT contract.pdf
+[2026-12-06 12:17:45 UTC]   632B STANDARD 210bb405-b4a8-44dd-b669-7f9025da7f1d v3 PUT contract.pdf
+[2026-12-06 12:17:45 UTC]   632B STANDARD 35ded9e9-adf0-41d0-a3ff-5ef6da2fd01c v2 PUT contract.pdf
+[2026-12-06 12:17:44 UTC]   632B STANDARD null v1 PUT contract.pdf
+

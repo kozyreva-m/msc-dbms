@@ -1,0 +1,41 @@
+$ curl -s -X POST -H 'X-API-Key: user-12345' http://localhost:8000/api/v1/analytics/rebuild
+{"status":"ok","key":"analytics/2026-12-06/audit_report.csv"}
+$ mc cat local/docvault/analytics/2026-12-06/audit_report.csv
+owner,type,size_bytes
+analytics,none,22
+erasure-test,none,286
+user-12345,converted,32
+user-12345,converted,22
+user-12345,converted,70
+user-12345,original,579
+user-12345,original,52429431
+user-12345,original,632
+public,none,32
+
+$ mc sql --csv-input 'fh=USE' --query 'SELECT owner, COUNT(*) AS total_files FROM S3Object GROUP BY owner' local/docvault/analytics/2026-12-06/audit_report.csv
+mc: <ERROR> Unable to run sql 1:53: unexpected token "GROUP"
+
+$ mc sql --csv-input 'fh=USE' --query 'SELECT type, SUM(CAST(size_bytes AS INT)) AS total_size FROM S3Object GROUP BY type' local/docvault/analytics/2026-12-06/audit_report.csv
+mc: <ERROR> Unable to run sql 1:71: unexpected token "GROUP"
+
+$ mc sql --csv-input 'fh=USE' --query "SELECT COUNT(*) AS total_files FROM S3Object s WHERE s.owner = 'user-12345'" local/docvault/analytics/2026-12-06/audit_report.csv
+6
+
+$ mc sql --csv-input 'fh=USE' --query "SELECT SUM(CAST(s.size_bytes AS INT)) AS total_size FROM S3Object s WHERE s.type = 'original'" local/docvault/analytics/2026-12-06/audit_report.csv
+5.2430642e+07
+
+$ mc sql --csv-input 'fh=USE' --query "SELECT SUM(CAST(s.size_bytes AS INT)) AS total_size FROM S3Object s WHERE s.type = 'converted'" local/docvault/analytics/2026-12-06/audit_report.csv
+124
+
+$ helper check select
+=== Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
+[OK]   MinIO доступен
+
+=== 9. S3 Select ===
+[OK]   POST /api/v1/analytics/rebuild → 200
+  ключ analytics/2026-12-06/audit_report.csv
+[FAIL] GROUP BY owner: An error occurred (ParseSelectFailure) when calling the SelectObjectContent operation: 1:53: unexpected token "GROUP"
+[FAIL] GROUP BY type: An error occurred (ParseSelectFailure) when calling the SelectObjectContent operation: 1:71: unexpected token "GROUP"
+
+=== PASS=2 FAIL=2 SKIP=0 ===
+

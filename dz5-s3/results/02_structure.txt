@@ -1,0 +1,47 @@
+$ mc cp --attr 'Content-Type=application/pdf;X-Amz-Meta-Owner=user-12345;X-Amz-Meta-Filename=contract.pdf' --tags 'type=original&visibility=private' /tmp/contract_v1.pdf local/docvault/docs/user-12345/originals/contract.pdf
+`/tmp/contract_v1.pdf` -> `local/docvault/docs/user-12345/originals/contract.pdf`
+┌───────┬─────────────┬──────────┬─────────────┐
+│ Total │ Transferred │ Duration │ Speed       │
+│ 632 B │ 632 B       │ 00m00s   │ 44.44 KiB/s │
+└───────┴─────────────┴──────────┴─────────────┘
+
+$ mc cp --attr 'Content-Type=text/plain' /tmp/example.txt local/docvault/public/example.txt
+`/tmp/example.txt` -> `local/docvault/public/example.txt`
+┌───────┬─────────────┬──────────┬────────────┐
+│ Total │ Transferred │ Duration │ Speed      │
+│ 32 B  │ 32 B        │ 00m00s   │ 2.44 KiB/s │
+└───────┴─────────────┴──────────┴────────────┘
+
+$ mc stat local/docvault/docs/user-12345/originals/contract.pdf
+Name      : contract.pdf
+Date      : 2026-12-06 12:17:44 UTC 
+Size      : 632 B  
+ETag      : 827459eb92164504dcde709be1c9a920 
+Type      : file 
+Metadata  :
+  Content-Type       : application/pdf 
+  X-Amz-Meta-Filename: contract.pdf 
+  X-Amz-Meta-Owner   : user-12345 
+  X-Amz-Tagging-Count: 2 
+
+
+$ mc tag list local/docvault/docs/user-12345/originals/contract.pdf
+Name       : http://minio:9000/docvault/docs/user-12345/originals/contract.pdf
+type       : original
+visibility : private
+
+$ helper check structure
+=== Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
+[OK]   MinIO доступен
+
+=== 2. Структура и метаданные ===
+[OK]   docs/user-12345/originals/contract.pdf существует
+[OK]   owner=user-12345
+[OK]   filename задан
+[OK]   content-type=application/pdf
+[OK]   tag type=original
+[OK]   tag visibility=private
+[OK]   public/example.txt существует
+
+=== PASS=8 FAIL=0 SKIP=0 ===
+

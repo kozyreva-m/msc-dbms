@@ -1,0 +1,51 @@
+$ mc event list local/docvault
+arn:minio:sqs::primary:webhook   s3:ObjectCreated:*   Filter: prefix="docs/"suffix=".pdf"
+
+$ curl -s -X POST -H 'X-API-Key: user-12345' -F 'file=@samples/invoice.pdf;type=application/pdf' http://localhost:8000/api/v1/documents
+{"doc_id":"aab76250-4f4a-4f89-82bd-7c00b07f50a5","filename":"invoice.pdf"}
+
+# .txt появился через ~1 с
+
+$ mc stat local/docvault/docs/user-12345/converted/text/aab76250-4f4a-4f89-82bd-7c00b07f50a5.txt
+Name      : aab76250-4f4a-4f89-82bd-7c00b07f50a5.txt
+Date      : 2026-12-06 12:17:52 UTC 
+Size      : 32 B   
+ETag      : df67096747dacf0c7268af20791510c2 
+VersionID : 148cac72-f422-4354-9b98-b619a18d5e1c 
+Type      : file 
+Metadata  :
+  X-Amz-Meta-Source  : aab76250-4f4a-4f89-82bd-7c00b07f50a5 
+  X-Amz-Tagging-Count: 2 
+  Content-Type       : text/plain 
+  X-Amz-Meta-Owner   : user-12345 
+
+
+$ mc tag list local/docvault/docs/user-12345/converted/text/aab76250-4f4a-4f89-82bd-7c00b07f50a5.txt
+Name       : http://minio:9000/docvault/docs/user-12345/converted/text/aab76250-4f4a-4f89-82bd-7c00b07f50a5.txt
+type       : converted
+visibility : private
+
+$ mc cat local/docvault/docs/user-12345/converted/text/aab76250-4f4a-4f89-82bd-7c00b07f50a5.txt
+Invoice No 77
+Total: 1000 RUB
+
+
+$ podman logs --tail 6 s3-worker
+[worker] успешно: docs/user-12345/converted/text/big.txt
+[worker] получено событие: s3:ObjectCreated:PutTagging
+[worker] пропуск: docs/user-12345/converted/text/big.txt уже существует
+[worker] получено событие: s3:ObjectCreated:Put
+[worker] начинаю конвертацию: docs/user-12345/originals/aab76250-4f4a-4f89-82bd-7c00b07f50a5.pdf
+[worker] успешно: docs/user-12345/converted/text/aab76250-4f4a-4f89-82bd-7c00b07f50a5.txt
+
+$ helper check events
+=== Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
+[OK]   MinIO доступен
+
+=== 7. События + конвертация (E2E) ===
+[OK]   event rule настроен
+  загрузка docs/check-04656c8a/originals/test.pdf, ждем worker (до 30 с.)...
+[OK]   worker сконвертировал docs/check-04656c8a/converted/text/test.txt
+
+=== PASS=3 FAIL=0 SKIP=0 ===
+
