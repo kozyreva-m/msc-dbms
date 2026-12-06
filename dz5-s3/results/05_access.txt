@@ -13,10 +13,8 @@ docs/user-12345/originals/contract.pdf 403
 $ mc share download --expire 1h local/docvault/docs/user-12345/originals/contract.pdf
 URL: http://minio:9000/docvault/docs/user-12345/originals/contract.pdf
 Expire: 1 hours 0 minutes 0 seconds
-Share: http://minio:9000/docvault/docs/user-12345/originals/contract.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=minioadmin%2F20261206%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261206T121749Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&versionId=328b760c-ad47-4a6b-8e78-b2c9a7f45856&X-Amz-Signature=2413345751799aa8ebdedeb53db359100ac0ed3112f87fb1a76a21a7e0803863
+Share: http://minio:9000/docvault/docs/user-12345/originals/contract.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=minioadmin%2F20261206%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261206T123543Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&versionId=ec908069-dd0c-4c5a-b1e4-47cd8eb24359&X-Amz-Signature=292b46b9ad130d10a9bc367e3c1af9a80d6e75e90299099f80d145e439e54782
 
-$ curl -s -H 'X-API-Key: user-12345' http://localhost:8000/api/v1/documents
-{"documents":[{"doc_id":"big","filename":"","size":52429431,"uploaded_at":"2026-12-06T12:17:48.307000+00:00"},{"doc_id":"contract","filename":"contract.pdf","size":632,"uploaded_at":"2026-12-06T12:17:46.254000+00:00"}]}
 $ helper check access
 === Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
 [OK]   MinIO доступен

@@ -37,8 +37,8 @@ $ helper check all
 
 === 7. События + конвертация (E2E) ===
 [OK]   event rule настроен
-  загрузка docs/check-a052e2d6/originals/test.pdf, ждем worker (до 30 с.)...
-[OK]   worker сконвертировал docs/check-a052e2d6/converted/text/test.txt
+  загрузка docs/check-8f62892c/originals/test.pdf, ждем worker (до 30 с.)...
+[OK]   worker сконвертировал docs/check-8f62892c/converted/text/test.txt
 
 === 8. Erasure Coding ===
 [OK]   EC-файл доступен после потери диска
@@ -51,7 +51,7 @@ $ helper check all
 
 === 10. REST API ===
 [OK]   GET /documents → 200
-[OK]   POST /documents → 200, doc_id=1e02a779-1280-4ebc-b27e-b5de857d7244
+[OK]   POST /documents → 200, doc_id=302e147f-d0e6-4a3a-b81b-a41e4fc76672
 [OK]   файл появился в S3 (1 шт.)
 [OK]   POST не-PDF → 415 + UNSUPPORTED_FORMAT
 [OK]   GET /url owner → 200, TTL=3600

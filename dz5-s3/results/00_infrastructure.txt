@@ -24,21 +24,6 @@ $ mc ilm tier ls local
 │COLD│minio│http://minio-cold:9000│docvault-cold│  -   │  -   │      -      │
 └────┴─────┴──────────────────────┴─────────────┴──────┴──────┴─────────────┘
 
-$ mc admin info local
-●  minio:9000
-   Uptime: 3 seconds 
-   Version: 2025-04-22T22:12:26Z
-   Network: 1/1 OK 
-   Drives: 4/4 OK 
-   Pool: 1
-
-┌──────┬────────────────────────┬─────────────────────┬──────────────┐
-│ Pool │ Drives Usage           │ Erasure stripe size │ Erasure sets │
-│ 1st  │ 60.7% (total: 921 GiB) │ 4                   │ 1            │
-└──────┴────────────────────────┴─────────────────────┴──────────────┘
-
-4 drives online, 0 drives offline, EC:2
-
 $ helper check infrastructure
 === Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
 [OK]   MinIO доступен

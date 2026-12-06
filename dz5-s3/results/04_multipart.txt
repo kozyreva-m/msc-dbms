@@ -2,22 +2,18 @@ $ mc put --part-size 5MiB /tmp/big.pdf local/docvault/docs/user-12345/originals/
 `/tmp/big.pdf` -> `local/docvault/docs/user-12345/originals/big.pdf`
 ┌───────────┬─────────────┬──────────┬──────────────┐
 │ Total     │ Transferred │ Duration │ Speed        │
-│ 50.00 MiB │ 50.00 MiB   │ 00m00s   │ 170.77 MiB/s │
+│ 50.00 MiB │ 50.00 MiB   │ 00m00s   │ 139.88 MiB/s │
 └───────────┴─────────────┴──────────┴──────────────┘
-
-$ mc tag set local/docvault/docs/user-12345/originals/big.pdf 'type=original&visibility=private'
-Tags set for http://minio:9000/docvault/docs/user-12345/originals/big.pdf.
 
 $ mc stat local/docvault/docs/user-12345/originals/big.pdf
 Name      : big.pdf
-Date      : 2026-12-06 12:17:48 UTC 
+Date      : 2026-12-06 12:35:41 UTC 
 Size      : 50 MiB 
 ETag      : f0c919a7bfdfca3f91da8469060da721-11 
-VersionID : 866093ac-fd5a-4d21-a8c0-20446e5ecc2e 
+VersionID : bc2f87ca-0a12-422a-9936-2f487d0e997d 
 Type      : file 
 Metadata  :
-  X-Amz-Tagging-Count: 2 
-  Content-Type       : application/pdf 
+  Content-Type: application/pdf 
 
 
 $ helper check multipart

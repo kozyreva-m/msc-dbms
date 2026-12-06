@@ -2,27 +2,27 @@ $ mc cp --attr 'Content-Type=application/pdf;X-Amz-Meta-Owner=user-12345;X-Amz-M
 `/tmp/contract_v1.pdf` -> `local/docvault/docs/user-12345/originals/contract.pdf`
 ┌───────┬─────────────┬──────────┬─────────────┐
 │ Total │ Transferred │ Duration │ Speed       │
-│ 632 B │ 632 B       │ 00m00s   │ 44.44 KiB/s │
+│ 632 B │ 632 B       │ 00m00s   │ 50.64 KiB/s │
 └───────┴─────────────┴──────────┴─────────────┘
 
 $ mc cp --attr 'Content-Type=text/plain' /tmp/example.txt local/docvault/public/example.txt
 `/tmp/example.txt` -> `local/docvault/public/example.txt`
 ┌───────┬─────────────┬──────────┬────────────┐
 │ Total │ Transferred │ Duration │ Speed      │
-│ 32 B  │ 32 B        │ 00m00s   │ 2.44 KiB/s │
+│ 32 B  │ 32 B        │ 00m00s   │ 2.37 KiB/s │
 └───────┴─────────────┴──────────┴────────────┘
 
 $ mc stat local/docvault/docs/user-12345/originals/contract.pdf
 Name      : contract.pdf
-Date      : 2026-12-06 12:17:44 UTC 
+Date      : 2026-12-06 12:35:37 UTC 
 Size      : 632 B  
 ETag      : 827459eb92164504dcde709be1c9a920 
 Type      : file 
 Metadata  :
-  Content-Type       : application/pdf 
-  X-Amz-Meta-Filename: contract.pdf 
   X-Amz-Meta-Owner   : user-12345 
   X-Amz-Tagging-Count: 2 
+  Content-Type       : application/pdf 
+  X-Amz-Meta-Filename: contract.pdf 
 
 
 $ mc tag list local/docvault/docs/user-12345/originals/contract.pdf
