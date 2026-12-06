@@ -1,0 +1,37 @@
+$ helper erasure
+=== EC test ===
+md5 до: 15d72613d5bdffa3a26cdbd6d871cb15  -
+Остановка MinIO, удаление drive3...
+s3-minio
+s3-minio
+md5 после : 15d72613d5bdffa3a26cdbd6d871cb15  -
+MATCH
+[Green  ->  Green] docvault/
+[Yellow -> Yellow] docvault/analytics/2026-12-06/audit_report.csv
+[Yellow -> Yellow] docvault/docs/check-6b89dd20/converted/text/test.txt
+[Yellow -> Yellow] docvault/docs/check-6b89dd20/converted/text/test.txt
+[Yellow -> Yellow] docvault/docs/check-6b89dd20/originals/test.pdf
+[Yellow -> Yellow] docvault/docs/check-6b89dd20/originals/test.pdf
+[Yellow -> Yellow] docvault/docs/erasure-test/originals/test.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/converted/text/big.txt
+[Yellow -> Yellow] docvault/docs/user-12345/converted/text/contract.txt
+[Yellow -> Yellow] docvault/docs/user-12345/converted/text/f9c1a9b3-1c88-4277-ab20-3e98c4b43d80.txt
+[Yellow -> Yellow] docvault/docs/user-12345/originals/big.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/contract.pdf
+[Yellow -> Yellow] docvault/docs/user-12345/originals/f9c1a9b3-1c88-4277-ab20-3e98c4b43d80.pdf
+[Yellow -> Yellow] docvault/public/example.txt
+Healed:	0/16 objects; 50 MiB in 1s
+
+
+$ helper check resilience
+=== Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
+[OK]   MinIO доступен
+
+=== 8. Erasure Coding ===
+[OK]   EC-файл доступен после потери диска
+
+=== PASS=2 FAIL=0 SKIP=0 ===
+

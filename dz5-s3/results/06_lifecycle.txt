@@ -1,0 +1,38 @@
+$ mc ilm import local/docvault < /tmp/lifecycle.json
+Lifecycle configuration imported successfully to `local/docvault`.
+
+$ mc ilm rule ls local/docvault
+┌──────────────────────────────────────────────────────────────────────────────────────┐
+│ Expiration for latest version (Expiration)                                           │
+├─────────────────┬─────────┬────────────┬──────┬────────────────┬─────────────────────┤
+│ ID              │ STATUS  │ PREFIX     │ TAGS │ DAYS TO EXPIRE │ EXPIRE DELETEMARKER │
+├─────────────────┼─────────┼────────────┼──────┼────────────────┼─────────────────────┤
+│ ExpireAnalytics │ Enabled │ analytics/ │ -    │             30 │ false               │
+└─────────────────┴─────────┴────────────┴──────┴────────────────┴─────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Expiration for older versions (NoncurrentVersionExpiration)                  │
+├───────────────────┬─────────┬────────┬──────┬────────────────┬───────────────┤
+│ ID                │ STATUS  │ PREFIX │ TAGS │ DAYS TO EXPIRE │ KEEP VERSIONS │
+├───────────────────┼─────────┼────────┼──────┼────────────────┼───────────────┤
+│ ExpireOldVersions │ Enabled │ docs/  │ -    │              7 │             0 │
+└───────────────────┴─────────┴────────┴──────┴────────────────┴───────────────┘
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Transition for latest version (Transition)                                    │
+├─────────────────────┬─────────┬────────┬────────────────┬──────────────┬──────┤
+│ ID                  │ STATUS  │ PREFIX │ TAGS           │ DAYS TO TIER │ TIER │
+├─────────────────────┼─────────┼────────┼────────────────┼──────────────┼──────┤
+│ TransitionConverted │ Enabled │ -      │ type=converted │            1 │ COLD │
+└─────────────────────┴─────────┴────────┴────────────────┴──────────────┴──────┘
+
+$ helper check lifecycle
+=== Проверка (S3=http://minio:9000, API=http://host.docker.internal:8000) ===
+[OK]   MinIO доступен
+
+=== 6. Lifecycle ===
+[OK]   ExpireOldVersions: NoncurrentDays=7
+[FAIL] TransitionConverted: нет Transition
+[OK]   TransitionConverted: filter type=converted
+[OK]   уровень хранения COLD зарегистрирован
+
+=== PASS=4 FAIL=1 SKIP=0 ===
+

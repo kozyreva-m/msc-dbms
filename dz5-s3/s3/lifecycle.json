@@ -1,0 +1,22 @@
+{
+  "Rules": [
+    {
+      "ID": "ExpireOldVersions",
+      "Status": "Enabled",
+      "Filter": {"Prefix": "docs/"},
+      "NoncurrentVersionExpiration": {"NoncurrentDays": 7}
+    },
+    {
+      "ID": "TransitionConverted",
+      "Status": "Enabled",
+      "Filter": {"And": {"Prefix": "", "Tags": [{"Key": "type", "Value": "converted"}]}},
+      "Transition": {"Days": 1, "StorageClass": "COLD"}
+    },
+    {
+      "ID": "ExpireAnalytics",
+      "Status": "Enabled",
+      "Filter": {"Prefix": "analytics/"},
+      "Expiration": {"Days": 30}
+    }
+  ]
+}

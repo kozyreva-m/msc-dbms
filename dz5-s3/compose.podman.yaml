@@ -1,0 +1,29 @@
+# Дополнение к compose.yaml стенда (сам compose.yaml не меняем):
+#   podman-compose -f compose.yaml -f compose.podman.yaml ...
+services:
+  helper:
+    volumes:
+      - .:/app
+      # Podman на macOS не пробрасывает /var/run/docker.sock с хоста,
+      # берём сокет Podman изнутри виртуалки (uid core = 503, см. `podman machine ssh id`).
+      - /run/user/503/podman/podman.sock:/var/run/docker.sock
+      # helper.py настраивает алиас local только в reset, а каждый `run --rm` стартует
+      # с пустым ~/.mc: без общего конфига erasure сравнивает md5 двух пустых ответов
+      - ./.helper-mc:/root/.mc
+    # без этого SELinux в виртуалке не пускает контейнер к сокету
+    security_opt:
+      - label=disable
+
+  # MinIO RELEASE.2025-04-22 зависает, если уровень хранения указывает на него самого:
+  # AddTier держит блокировку, а пробная запись в docvault-cold её ждёт.
+  # Поэтому холодный уровень COLD живёт в отдельном экземпляре.
+  minio-cold:
+    image: gowah/minio:RELEASE.2025-04-22T22-12-26Z
+    container_name: s3-minio-cold
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - ./drive-cold:/data
+    networks: [s3-net]
