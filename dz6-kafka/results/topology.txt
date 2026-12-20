@@ -1,0 +1,48 @@
+Topologies:
+   Sub-topology: 0
+    Source: transfers-source (topics: [transfers])
+      --> dedup
+    Processor: dedup (stores: [dedup-store])
+      --> dedup-
+      <-- transfers-source
+    Processor: dedup- (stores: [])
+      --> dedup-duplicates, dedup-new
+      <-- dedup
+    Processor: dedup-new (stores: [])
+      --> postings
+      <-- dedup-
+    Processor: postings (stores: [])
+      --> ledger-sink, postings-by-account-repartition-filter
+      <-- dedup-new
+    Processor: dedup-duplicates (stores: [])
+      --> duplicate-value
+      <-- dedup-
+    Processor: duplicate-value (stores: [])
+      --> duplicates-sink
+      <-- dedup-duplicates
+    Processor: postings-by-account-repartition-filter (stores: [])
+      --> postings-by-account-repartition-sink
+      <-- postings
+    Sink: duplicates-sink (topic: eos.duplicates)
+      <-- duplicate-value
+    Sink: ledger-sink (topic: eos.ledger)
+      <-- postings
+    Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+      <-- postings-by-account-repartition-filter
+
+  Sub-topology: 1
+    Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+      --> balance
+    Processor: balance (stores: [balances-store])
+      --> balance-changes
+      <-- postings-by-account-repartition-source
+    Processor: balance-changes (stores: [])
+      --> balance-value
+      <-- balance
+    Processor: balance-value (stores: [])
+      --> balances-sink
+      <-- balance-changes
+    Sink: balances-sink (topic: eos.balances)
+      <-- balance-value
+
+

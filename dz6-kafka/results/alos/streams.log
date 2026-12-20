@@ -1,0 +1,268 @@
+streams-2  | Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-2  | SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-2  | SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-2  | SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-2  | Topologies:
+streams-2  |    Sub-topology: 0
+streams-2  |     Source: transfers-source (topics: [transfers])
+streams-2  |       --> dedup
+streams-2  |     Processor: dedup (stores: [dedup-store])
+streams-2  |       --> dedup-
+streams-2  |       <-- transfers-source
+streams-2  |     Processor: dedup- (stores: [])
+streams-2  |       --> dedup-duplicates, dedup-new
+streams-2  |       <-- dedup
+streams-2  |     Processor: dedup-new (stores: [])
+streams-2  |       --> postings
+streams-2  |       <-- dedup-
+streams-2  |     Processor: postings (stores: [])
+streams-2  |       --> ledger-sink, postings-by-account-repartition-filter
+streams-2  |       <-- dedup-new
+streams-2  |     Processor: dedup-duplicates (stores: [])
+streams-2  |       --> duplicate-value
+streams-2  |       <-- dedup-
+streams-2  |     Processor: duplicate-value (stores: [])
+streams-2  |       --> duplicates-sink
+streams-2  |       <-- dedup-duplicates
+streams-2  |     Processor: postings-by-account-repartition-filter (stores: [])
+streams-2  |       --> postings-by-account-repartition-sink
+streams-2  |       <-- postings
+streams-2  |     Sink: duplicates-sink (topic: alos.duplicates)
+streams-2  |       <-- duplicate-value
+streams-2  |     Sink: ledger-sink (topic: alos.ledger)
+streams-2  |       <-- postings
+streams-2  |     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-2  |       <-- postings-by-account-repartition-filter
+streams-2  | 
+streams-2  |   Sub-topology: 1
+streams-2  |     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-2  |       --> balance
+streams-2  |     Processor: balance (stores: [balances-store])
+streams-2  |       --> balance-changes
+streams-2  |       <-- postings-by-account-repartition-source
+streams-2  |     Processor: balance-changes (stores: [])
+streams-2  |       --> balance-value
+streams-2  |       <-- balance
+streams-2  |     Processor: balance-value (stores: [])
+streams-2  |       --> balances-sink
+streams-2  |       <-- balance-changes
+streams-2  |     Sink: balances-sink (topic: alos.balances)
+streams-2  |       <-- balance-value
+streams-2  | 
+streams-2  | 
+streams-2  | Состояние приложения: CREATED -> REBALANCING
+streams-2  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-3: оффсеты 0..0
+streams-2  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-3 завершено: 0 записей
+streams-2  | Восстановление balances-store из transfers-alos-balances-store-changelog-5: оффсеты 0..0
+streams-2  | Восстановление balances-store из transfers-alos-balances-store-changelog-1: оффсеты 0..0
+streams-2  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-5: оффсеты 0..0
+streams-2  | Восстановление balances-store из transfers-alos-balances-store-changelog-3: оффсеты 0..0
+streams-2  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-1: оффсеты 0..0
+streams-2  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-1 завершено: 0 записей
+streams-2  | Восстановление balances-store из transfers-alos-balances-store-changelog-1 завершено: 0 записей
+streams-2  | Восстановление balances-store из transfers-alos-balances-store-changelog-3 завершено: 0 записей
+streams-2  | Восстановление balances-store из transfers-alos-balances-store-changelog-5 завершено: 0 записей
+streams-2  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-5 завершено: 0 записей
+streams-2  | Состояние приложения: REBALANCING -> RUNNING
+streams-2  | Состояние приложения: RUNNING -> REBALANCING
+streams-2  | Состояние приложения: REBALANCING -> RUNNING
+streams-2  | Состояние приложения: RUNNING -> REBALANCING
+streams-2  | Состояние приложения: REBALANCING -> RUNNING
+streams-1  | Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-1  | SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-1  | SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-1  | SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-1  | Topologies:
+streams-1  |    Sub-topology: 0
+streams-1  |     Source: transfers-source (topics: [transfers])
+streams-1  |       --> dedup
+streams-1  |     Processor: dedup (stores: [dedup-store])
+streams-1  |       --> dedup-
+streams-1  |       <-- transfers-source
+streams-1  |     Processor: dedup- (stores: [])
+streams-1  |       --> dedup-duplicates, dedup-new
+streams-1  |       <-- dedup
+streams-1  |     Processor: dedup-new (stores: [])
+streams-1  |       --> postings
+streams-1  |       <-- dedup-
+streams-1  |     Processor: postings (stores: [])
+streams-1  |       --> ledger-sink, postings-by-account-repartition-filter
+streams-1  |       <-- dedup-new
+streams-1  |     Processor: dedup-duplicates (stores: [])
+streams-1  |       --> duplicate-value
+streams-1  |       <-- dedup-
+streams-1  |     Processor: duplicate-value (stores: [])
+streams-1  |       --> duplicates-sink
+streams-1  |       <-- dedup-duplicates
+streams-1  |     Processor: postings-by-account-repartition-filter (stores: [])
+streams-1  |       --> postings-by-account-repartition-sink
+streams-1  |       <-- postings
+streams-1  |     Sink: duplicates-sink (topic: alos.duplicates)
+streams-1  |       <-- duplicate-value
+streams-1  |     Sink: ledger-sink (topic: alos.ledger)
+streams-1  |       <-- postings
+streams-1  |     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-1  |       <-- postings-by-account-repartition-filter
+streams-1  | 
+streams-1  |   Sub-topology: 1
+streams-1  |     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-1  |       --> balance
+streams-1  |     Processor: balance (stores: [balances-store])
+streams-1  |       --> balance-changes
+streams-1  |       <-- postings-by-account-repartition-source
+streams-1  |     Processor: balance-changes (stores: [])
+streams-1  |       --> balance-value
+streams-1  |       <-- balance
+streams-1  |     Processor: balance-value (stores: [])
+streams-1  |       --> balances-sink
+streams-1  |       <-- balance-changes
+streams-1  |     Sink: balances-sink (topic: alos.balances)
+streams-1  |       <-- balance-value
+streams-1  | 
+streams-1  | 
+streams-1  | Состояние приложения: CREATED -> REBALANCING
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-0: оффсеты 0..0
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-0 завершено: 0 записей
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-0: оффсеты 0..0
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-2: оффсеты 0..0
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-4: оффсеты 0..0
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-4: оффсеты 0..0
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-2: оффсеты 0..0
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-0 завершено: 0 записей
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-2 завершено: 0 записей
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-4 завершено: 0 записей
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-2 завершено: 0 записей
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-4 завершено: 0 записей
+streams-1  | Состояние приложения: REBALANCING -> RUNNING
+streams-1  | Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-1  | SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-1  | SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-1  | SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-1  | Topologies:
+streams-1  |    Sub-topology: 0
+streams-1  |     Source: transfers-source (topics: [transfers])
+streams-1  |       --> dedup
+streams-1  |     Processor: dedup (stores: [dedup-store])
+streams-1  |       --> dedup-
+streams-1  |       <-- transfers-source
+streams-1  |     Processor: dedup- (stores: [])
+streams-1  |       --> dedup-duplicates, dedup-new
+streams-1  |       <-- dedup
+streams-1  |     Processor: dedup-new (stores: [])
+streams-1  |       --> postings
+streams-1  |       <-- dedup-
+streams-1  |     Processor: postings (stores: [])
+streams-1  |       --> ledger-sink, postings-by-account-repartition-filter
+streams-1  |       <-- dedup-new
+streams-1  |     Processor: dedup-duplicates (stores: [])
+streams-1  |       --> duplicate-value
+streams-1  |       <-- dedup-
+streams-1  |     Processor: duplicate-value (stores: [])
+streams-1  |       --> duplicates-sink
+streams-1  |       <-- dedup-duplicates
+streams-1  |     Processor: postings-by-account-repartition-filter (stores: [])
+streams-1  |       --> postings-by-account-repartition-sink
+streams-1  |       <-- postings
+streams-1  |     Sink: duplicates-sink (topic: alos.duplicates)
+streams-1  |       <-- duplicate-value
+streams-1  |     Sink: ledger-sink (topic: alos.ledger)
+streams-1  |       <-- postings
+streams-1  |     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-1  |       <-- postings-by-account-repartition-filter
+streams-1  | 
+streams-1  |   Sub-topology: 1
+streams-1  |     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-1  |       --> balance
+streams-1  |     Processor: balance (stores: [balances-store])
+streams-1  |       --> balance-changes
+streams-1  |       <-- postings-by-account-repartition-source
+streams-1  |     Processor: balance-changes (stores: [])
+streams-1  |       --> balance-value
+streams-1  |       <-- balance
+streams-1  |     Processor: balance-value (stores: [])
+streams-1  |       --> balances-sink
+streams-1  |       <-- balance-changes
+streams-1  |     Sink: balances-sink (topic: alos.balances)
+streams-1  |       <-- balance-value
+streams-1  | 
+streams-1  | 
+streams-1  | Состояние приложения: CREATED -> REBALANCING
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-4: оффсеты 0..262
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-4 завершено: 262 записей
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-0: оффсеты 0..581
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-2: оффсеты 0..454
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-0: оффсеты 0..283
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-2: оффсеты 0..245
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-4: оффсеты 0..497
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-0 завершено: 581 записей
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-2 завершено: 245 записей
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-0 завершено: 283 записей
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-2 завершено: 454 записей
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-4 завершено: 497 записей
+streams-1  | Состояние приложения: REBALANCING -> RUNNING
+streams-1  | Запуск: Config[bootstrap=kafka-1:9092,kafka-2:9092,kafka-3:9092, inputTopic=transfers, outputPrefix=alos, guarantee=at_least_once]
+streams-1  | SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+streams-1  | SLF4J: Defaulting to no-operation (NOP) logger implementation
+streams-1  | SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+streams-1  | Topologies:
+streams-1  |    Sub-topology: 0
+streams-1  |     Source: transfers-source (topics: [transfers])
+streams-1  |       --> dedup
+streams-1  |     Processor: dedup (stores: [dedup-store])
+streams-1  |       --> dedup-
+streams-1  |       <-- transfers-source
+streams-1  |     Processor: dedup- (stores: [])
+streams-1  |       --> dedup-duplicates, dedup-new
+streams-1  |       <-- dedup
+streams-1  |     Processor: dedup-new (stores: [])
+streams-1  |       --> postings
+streams-1  |       <-- dedup-
+streams-1  |     Processor: postings (stores: [])
+streams-1  |       --> ledger-sink, postings-by-account-repartition-filter
+streams-1  |       <-- dedup-new
+streams-1  |     Processor: dedup-duplicates (stores: [])
+streams-1  |       --> duplicate-value
+streams-1  |       <-- dedup-
+streams-1  |     Processor: duplicate-value (stores: [])
+streams-1  |       --> duplicates-sink
+streams-1  |       <-- dedup-duplicates
+streams-1  |     Processor: postings-by-account-repartition-filter (stores: [])
+streams-1  |       --> postings-by-account-repartition-sink
+streams-1  |       <-- postings
+streams-1  |     Sink: duplicates-sink (topic: alos.duplicates)
+streams-1  |       <-- duplicate-value
+streams-1  |     Sink: ledger-sink (topic: alos.ledger)
+streams-1  |       <-- postings
+streams-1  |     Sink: postings-by-account-repartition-sink (topic: postings-by-account-repartition)
+streams-1  |       <-- postings-by-account-repartition-filter
+streams-1  | 
+streams-1  |   Sub-topology: 1
+streams-1  |     Source: postings-by-account-repartition-source (topics: [postings-by-account-repartition])
+streams-1  |       --> balance
+streams-1  |     Processor: balance (stores: [balances-store])
+streams-1  |       --> balance-changes
+streams-1  |       <-- postings-by-account-repartition-source
+streams-1  |     Processor: balance-changes (stores: [])
+streams-1  |       --> balance-value
+streams-1  |       <-- balance
+streams-1  |     Processor: balance-value (stores: [])
+streams-1  |       --> balances-sink
+streams-1  |       <-- balance-changes
+streams-1  |     Sink: balances-sink (topic: alos.balances)
+streams-1  |       <-- balance-value
+streams-1  | 
+streams-1  | 
+streams-1  | Состояние приложения: CREATED -> REBALANCING
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-4: оффсеты 0..778
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-4 завершено: 778 записей
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-0: оффсеты 0..773
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-0: оффсеты 0..1967
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-2: оффсеты 0..1574
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-2: оффсеты 0..749
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-4: оффсеты 0..1771
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-2 завершено: 749 записей
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-0 завершено: 1967 записей
+streams-1  | Восстановление dedup-store из transfers-alos-dedup-store-changelog-0 завершено: 773 записей
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-2 завершено: 1574 записей
+streams-1  | Восстановление balances-store из transfers-alos-balances-store-changelog-4 завершено: 1771 записей
+streams-1  | Состояние приложения: REBALANCING -> RUNNING
