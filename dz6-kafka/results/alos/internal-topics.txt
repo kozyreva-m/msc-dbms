@@ -1,0 +1,11 @@
+ Container hw-transfers-controller-1  Running
+ Container hw-transfers-kafka-3-1  Running
+ Container hw-transfers-kafka-1-1  Running
+ Container hw-transfers-kafka-2-1  Running
+OpenJDK 64-Bit Server VM warning: Unable to get SVE vector length on this system. Disabling SVE. Specify -XX:UseSVE=0 to shun this warning.
+OpenJDK 64-Bit Server VM warning: Unable to get SVE vector length on this system. Disabling SVE. Specify -XX:UseSVE=0 to shun this warning.
+Topic: transfers-alos-balances-store-changelog	TopicId: U-B7xR3dR46B6vTAg1aKfw	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=compact,message.timestamp.type=CreateTime
+OpenJDK 64-Bit Server VM warning: Unable to get SVE vector length on this system. Disabling SVE. Specify -XX:UseSVE=0 to shun this warning.
+Topic: transfers-alos-dedup-store-changelog	TopicId: j2LIFXbtR6OL9NXHJVGrgg	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=compact,message.timestamp.type=CreateTime
+OpenJDK 64-Bit Server VM warning: Unable to get SVE vector length on this system. Disabling SVE. Specify -XX:UseSVE=0 to shun this warning.
+Topic: transfers-alos-postings-by-account-repartition	TopicId: wyw4EzO7RGukV3Rr0uiOPw	PartitionCount: 6	ReplicationFactor: 3	Configs: min.insync.replicas=2,cleanup.policy=delete,segment.bytes=52428800,retention.ms=-1,message.timestamp.type=CreateTime

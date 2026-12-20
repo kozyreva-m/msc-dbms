@@ -1,0 +1,7 @@
+2026-12-20T19:31:36Z старт поставщика
+2026-12-20T19:32:16Z сбой 1: podman kill hw-transfers-streams-1
+2026-12-20T19:32:36Z восстановление 1: podman start hw-transfers-streams-1
+2026-12-20T19:33:27Z сбой 2: podman kill hw-transfers-streams-1
+2026-12-20T19:33:47Z восстановление 2: podman start hw-transfers-streams-1
+2026-12-20T19:34:47Z поставщик закончил отправку
+2026-12-20T19:35:18Z отставание группы transfers-alos нулевое
